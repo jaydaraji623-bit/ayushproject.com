@@ -39,7 +39,9 @@ export function Keychain3DViewer({
   const [explode, setExplode] = useState(0);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('iso');
   const [lightingPreset, setLightingPreset] = useState<LightingPreset>('champagne');
-  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [dockCollapsed, setDockCollapsed] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const [loadingModel, setLoadingModel] = useState(true);
   const [contextLost, setContextLost] = useState(false);
 
@@ -431,7 +433,10 @@ export function Keychain3DViewer({
       className={`relative w-full ${heightClass} overflow-hidden rounded-2xl border border-white/10 bg-radial from-[#1E1B16] via-[#0F0F12] to-[#080809] ${className}`}
     >
       {/* Isolated WebGL canvas mount */}
-      <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+      <div
+        ref={mountRef}
+        className="h-full w-full touch-none cursor-grab active:cursor-grabbing"
+      />
 
       {/* Loading overlay */}
       {loadingModel && !contextLost && (
@@ -454,13 +459,16 @@ export function Keychain3DViewer({
       )}
 
       {/* Top minimal hint */}
-      <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between text-xs text-[#A39E93]">
-        <span>Drag to rotate 360° · Scroll to zoom</span>
+      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2 text-[11px] text-[#A39E93] sm:top-4 sm:left-4 sm:right-4 sm:text-xs">
+        <span className="truncate rounded-md bg-[#0A0A0B]/60 px-2 py-1 backdrop-blur-sm sm:bg-transparent sm:p-0">
+          <span className="lg:hidden">Swipe to rotate · Pinch to zoom</span>
+          <span className="hidden lg:inline">Drag to rotate 360° · Scroll to zoom</span>
+        </span>
         {onLaunchAR && (
           <button
             type="button"
             onClick={onLaunchAR}
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-3 py-1.5 text-xs font-medium text-[#E5C56B] transition-colors hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
+            className="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-2.5 py-1.5 text-[11px] font-medium text-[#E5C56B] transition-colors hover:bg-[#D4AF37] hover:text-[#0A0A0B] sm:px-3 sm:text-xs"
           >
             <Expand className="h-3.5 w-3.5" />
             View in AR
@@ -470,7 +478,7 @@ export function Keychain3DViewer({
 
       {/* Collapsible Bottom Control Dock (Zero Viewport Occlusion) */}
       {showDock && (
-        <div className="absolute bottom-4 left-1/2 z-10 w-[min(94%,740px)] -translate-x-1/2">
+        <div className="absolute bottom-3 left-1/2 z-10 w-[min(95%,740px)] -translate-x-1/2 sm:bottom-4">
           <div className="flex justify-center">
             <button
               type="button"
@@ -478,26 +486,26 @@ export function Keychain3DViewer({
               className="inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-white/10 bg-[#141416] px-3 py-1 text-[11px] font-medium text-[#C7C2B8] transition-colors hover:text-[#F5F3EE]"
             >
               {dockCollapsed ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-              {dockCollapsed ? 'Show Studio Controls' : 'Hide Controls'}
+              {dockCollapsed ? 'Studio Controls' : 'Hide Controls'}
             </button>
           </div>
 
           {!dockCollapsed && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#141416]/95 px-4 py-2.5 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#141416]/95 px-2.5 py-2 shadow-2xl sm:gap-3 sm:px-4 sm:py-2.5">
               {/* Camera views */}
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 {(['iso', 'front', 'back', 'ring'] as CameraPreset[]).map((preset) => (
                   <button
                     key={preset}
                     type="button"
                     onClick={() => selectPreset(preset)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors whitespace-nowrap shrink-0 ${
+                    className={`rounded-md px-2 py-1 text-[11px] font-medium capitalize transition-colors whitespace-nowrap shrink-0 sm:px-2.5 sm:text-xs ${
                       cameraPreset === preset
                         ? 'bg-[#D4AF37] text-[#0A0A0B]'
                         : 'text-[#B5B0A6] hover:bg-white/5 hover:text-[#F5F3EE]'
                     }`}
                   >
-                    {preset === 'iso' ? '3/4 View' : preset === 'ring' ? 'Ring Detail' : preset}
+                    {preset === 'iso' ? '3/4' : preset === 'ring' ? 'Ring' : preset}
                   </button>
                 ))}
               </div>
@@ -517,14 +525,14 @@ export function Keychain3DViewer({
               </label>
 
               {/* Lighting presets + Reset */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
                 {(['champagne', 'obsidian', 'daylight'] as LightingPreset[]).map((lp) => (
                   <button
                     key={lp}
                     type="button"
                     onClick={() => setLightingPreset(lp)}
                     title={`Studio Lighting: ${lp}`}
-                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs capitalize transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] capitalize transition-colors whitespace-nowrap shrink-0 sm:text-xs ${
                       lightingPreset === lp
                         ? 'border border-[#D4AF37]/60 bg-[#D4AF37]/15 text-[#E5C56B]'
                         : 'text-[#9E9A90] hover:text-[#F5F3EE]'

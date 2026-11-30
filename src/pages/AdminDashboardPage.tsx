@@ -275,16 +275,16 @@ export function AdminDashboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 py-10">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10">
       <div className="border-b border-white/10 pb-6">
         <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
           Atelier Operations
         </p>
-        <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE]">Admin Dashboard</h1>
+        <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">Admin Dashboard</h1>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="-mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {[
           { id: 'analytics', label: 'Analytics', icon: IndianRupee },
           { id: 'products', label: `Products & 3D Models (${products.length})`, icon: Box },
@@ -298,7 +298,7 @@ export function AdminDashboardPage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as typeof tab)}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                 tab === item.id
                   ? 'bg-[#D4AF37] text-[#0A0A0B]'
                   : 'border border-white/10 bg-[#141416] text-[#B5B0A6] hover:text-white'
@@ -345,7 +345,7 @@ export function AdminDashboardPage() {
             <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">
               Category Inventory Breakdown
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {KEYCHAIN_CATEGORIES.map((cat) => {
                 const count = products.filter((p) => p.category === cat).length;
                 const stockSum = products
@@ -397,7 +397,7 @@ export function AdminDashboardPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="text-xs text-[#C7C2B8]">Category</label>
                 <select
@@ -430,7 +430,7 @@ export function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label className="text-xs text-[#C7C2B8]">Price (₹)</label>
                 <input
@@ -559,23 +559,23 @@ export function AdminDashboardPage() {
                 key={p.id}
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141416] p-4"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex min-w-0 flex-1 items-center gap-3.5">
                   <img
                     src={p.images[0]}
                     alt={p.name}
                     referrerPolicy="no-referrer"
-                    className="h-14 w-16 rounded-lg object-cover"
+                    className="h-14 w-16 shrink-0 rounded-lg object-cover"
                   />
-                  <div>
-                    <p className="text-sm font-semibold text-[#F5F3EE]">{p.name}</p>
-                    <p className="text-xs text-[#9E9A90]">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#F5F3EE]">{p.name}</p>
+                    <p className="truncate text-xs text-[#9E9A90]">
                       {p.category} · Stock: <span className="font-mono text-[#F5F3EE]">{p.stock}</span>
                       {p.default3D.modelUrl ? ' · Custom GLB' : ''}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
                   <span className="font-mono text-sm font-semibold text-[#E5C56B]">
                     ₹{p.price.toLocaleString('en-IN')}
                   </span>
@@ -629,14 +629,27 @@ export function AdminDashboardPage() {
                         · UTR: <span className="font-mono text-[#F5F3EE]">{ord.upiReference}</span>
                       </>
                     ) : null}
+                    {ord.paymentDetails?.cardLast4 ? (
+                      <>
+                        {' '}
+                        · {ord.paymentDetails.cardBrand} •••• {ord.paymentDetails.cardLast4}
+                      </>
+                    ) : null}
+                    {ord.paymentDetails?.bankName ? <> · {ord.paymentDetails.bankName}</> : null}
+                    {ord.paymentDetails?.walletProvider ? (
+                      <>
+                        {' '}
+                        · {ord.paymentDetails.walletProvider} ({ord.paymentDetails.walletPhoneMasked})
+                      </>
+                    ) : null}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex w-full flex-wrap items-center justify-between gap-2.5 border-t border-white/10 pt-3 sm:w-auto sm:justify-end sm:gap-3 sm:border-t-0 sm:pt-0">
                   <span className="font-mono text-sm font-semibold tabular-nums text-[#F5F3EE]">
                     ₹{ord.total.toLocaleString('en-IN')}
                   </span>
-                  {ord.paymentMethod === 'Online UPI / QR' && (
+                  {ord.paymentMethod !== 'Cash on Delivery' && (
                     <select
                       value={ord.paymentStatus}
                       onChange={(e) =>
@@ -647,10 +660,14 @@ export function AdminDashboardPage() {
                           e.target.value as Order['paymentStatus']
                         )
                       }
-                      className="rounded-lg border border-emerald-500/40 bg-[#0A0A0B] px-3 py-1.5 text-xs font-medium text-emerald-300"
+                      className="w-full rounded-lg border border-emerald-500/40 bg-[#0A0A0B] px-3 py-1.5 text-xs font-medium text-emerald-300 sm:w-auto"
                     >
                       <option value="UPI Verification Pending">UPI Verification Pending</option>
                       <option value="Paid (UPI Verified)">Paid (UPI Verified)</option>
+                      <option value="Paid (Card)">Paid (Card)</option>
+                      <option value="Paid (Net Banking)">Paid (Net Banking)</option>
+                      <option value="Paid (Wallet)">Paid (Wallet)</option>
+                      <option value="Paid (Gateway Verified)">Paid (Gateway Verified)</option>
                     </select>
                   )}
                   <select
@@ -658,7 +675,7 @@ export function AdminDashboardPage() {
                     onChange={(e) =>
                       updateOrderStatus(ord.id, e.target.value as OrderStatus, ord.trackingNote)
                     }
-                    className="rounded-lg border border-[#D4AF37]/40 bg-[#0A0A0B] px-3 py-1.5 text-xs font-medium text-[#E5C56B]"
+                    className="w-full rounded-lg border border-[#D4AF37]/40 bg-[#0A0A0B] px-3 py-1.5 text-xs font-medium text-[#E5C56B] sm:w-auto"
                   >
                     {(['Placed', 'Crafting', 'Quality Check', 'Shipped', 'Delivered', 'Cancelled'] as OrderStatus[]).map(
                       (s) => (
@@ -739,7 +756,7 @@ export function AdminDashboardPage() {
               onChange={(e) => setCCode(e.target.value.toUpperCase())}
               className="w-full rounded-lg border border-white/10 bg-[#0A0A0B] px-3 py-2 font-mono text-xs text-[#F5F3EE]"
             />
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <select
                 value={cType}
                 onChange={(e) => setCType(e.target.value as 'percent' | 'flat')}

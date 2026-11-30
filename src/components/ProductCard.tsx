@@ -45,7 +45,7 @@ export function ProductCard({ product }: { product: Product }) {
               navigate('studio', { productId: product.id });
             }}
             title="Inspect in 3D Studio"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#0A0A0B]/85 text-[#E5C56B] transition-colors hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#0A0A0B]/85 text-[#E5C56B] transition-colors hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
           >
             <Box className="h-4 w-4" />
           </button>
@@ -56,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
               toggleWishlist(product.id);
             }}
             title={wishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#0A0A0B]/85 text-[#F5F3EE] transition-colors hover:border-[#D4AF37]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#0A0A0B]/85 text-[#F5F3EE] transition-colors hover:border-[#D4AF37]"
           >
             <Heart className={`h-4 w-4 ${wishlisted ? 'fill-[#D4AF37] text-[#D4AF37]' : ''}`} />
           </button>
@@ -64,7 +64,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Clean unboxed metadata */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 text-xs text-[#9E9A90]">
           <span className="truncate">{product.category}</span>
           <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#E5C56B] shrink-0">

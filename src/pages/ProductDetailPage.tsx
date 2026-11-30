@@ -61,39 +61,43 @@ export function ProductDetailPage() {
       : 0;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 py-10">
+    <div className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10">
       <button
         type="button"
         onClick={() => navigate('shop')}
-        className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[#A39E93] hover:text-[#E5C56B]"
+        className="mb-5 inline-flex items-center gap-2 text-xs font-medium text-[#A39E93] hover:text-[#E5C56B] sm:mb-6"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Keychain Collections
       </button>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12">
         {/* Left Sticky Visual Module (2D Gallery + Live 3D Viewer) */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="inline-flex rounded-lg border border-white/10 bg-[#141416] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode('3d')}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                   viewMode === '3d' ? 'bg-[#D4AF37] text-[#0A0A0B]' : 'text-[#B5B0A6] hover:text-white'
                 }`}
               >
                 <Box className="h-3.5 w-3.5" />
-                Interactive 3D Model
+                <span className="sm:hidden">3D Model</span>
+                <span className="hidden sm:inline">Interactive 3D Model</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('photos')}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                   viewMode === 'photos' ? 'bg-[#D4AF37] text-[#0A0A0B]' : 'text-[#B5B0A6] hover:text-white'
                 }`}
               >
-                Studio Photography ({selectedProduct.images.length})
+                <span className="sm:hidden">Photos ({selectedProduct.images.length})</span>
+                <span className="hidden sm:inline">
+                  Studio Photography ({selectedProduct.images.length})
+                </span>
               </button>
             </div>
 
@@ -103,7 +107,7 @@ export function ProductDetailPage() {
                 setStudioConfig(live3DConfig);
                 navigate('ar');
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-3.5 py-2 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-3 py-2 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37] hover:text-[#0A0A0B] sm:px-3.5"
             >
               <Expand className="h-3.5 w-3.5" />
               View in AR
@@ -113,7 +117,7 @@ export function ProductDetailPage() {
           {viewMode === '3d' ? (
             <Keychain3DViewer
               config={live3DConfig}
-              heightClass="h-[480px]"
+              heightClass="h-[340px] sm:h-[440px] lg:h-[480px]"
               onLaunchAR={() => {
                 setStudioConfig(live3DConfig);
                 navigate('ar');
@@ -125,13 +129,13 @@ export function ProductDetailPage() {
                 src={selectedProduct.images[activeImageIdx] || selectedProduct.images[0]}
                 alt={selectedProduct.name}
                 referrerPolicy="no-referrer"
-                className="h-[480px] w-full object-cover"
+                className="h-[340px] w-full object-cover sm:h-[440px] lg:h-[480px]"
               />
             </div>
           )}
 
           {/* Thumbnails */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 overflow-x-auto pb-1">
             {selectedProduct.images.map((img, i) => (
               <button
                 key={`${img}-${i}`}
@@ -159,7 +163,7 @@ export function ProductDetailPage() {
 
         {/* Right Contiguous Purchase Module */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-white/10 bg-[#141416] p-7">
+          <div className="rounded-2xl border border-white/10 bg-[#141416] p-5 sm:p-7">
             <div className="flex items-center justify-between gap-2 text-xs text-[#A39E93]">
               <span>{selectedProduct.category}</span>
               <span className="inline-flex items-center gap-1 font-mono text-[#E5C56B]">
@@ -237,7 +241,7 @@ export function ProductDetailPage() {
             {/* Live Engraving Customization */}
             {selectedProduct.customizable && (
               <div className="mt-5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-xs font-medium text-[#C7C2B8]">
                     Engraved Text (Updates 3D Live)
                   </label>
@@ -265,7 +269,7 @@ export function ProductDetailPage() {
             )}
 
             {/* Stock & Quantity */}
-            <div className="mt-5 flex items-center justify-between">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 text-xs">
                 <Check className="h-4 w-4 text-emerald-400" />
                 <span className={selectedProduct.stock > 0 ? 'text-emerald-400' : 'text-red-400'}>

@@ -5,9 +5,9 @@ export function Footer({ onSelectCategory }: { onSelectCategory?: (cat: string) 
   const { navigate } = useStore();
 
   return (
-    <footer className="mt-20 border-t border-white/10 bg-[#080809]">
-      <div className="mx-auto max-w-[1280px] px-6 py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+    <footer className="mt-14 border-t border-white/10 bg-[#080809] sm:mt-20">
+      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
           <div>
             <p className="font-display text-2xl font-semibold tracking-[0.12em] text-[#F5F3EE]">
               SHREEJI ACCESSORIES

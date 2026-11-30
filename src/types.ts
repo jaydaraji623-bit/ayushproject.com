@@ -140,6 +140,34 @@ export interface OrderItem {
   customizationSummary?: string;
 }
 
+export type PaymentMethod =
+  | 'Online UPI / QR'
+  | 'Credit / Debit Card'
+  | 'Net Banking'
+  | 'Digital Wallet'
+  | 'Cash on Delivery';
+
+export type PaymentStatus =
+  | 'UPI Verification Pending'
+  | 'Paid (UPI Verified)'
+  | 'Paid (Card)'
+  | 'Paid (Net Banking)'
+  | 'Paid (Wallet)'
+  | 'Paid (Gateway Verified)'
+  | 'COD Pending';
+
+export interface PaymentDetails {
+  transactionRef?: string;
+  upiVpa?: string;
+  cardBrand?: 'Visa' | 'Mastercard' | 'RuPay' | 'Amex';
+  cardLast4?: string;
+  bankName?: string;
+  walletProvider?: string;
+  walletPhoneMasked?: string;
+  gatewayOrderId?: string;
+  gatewayPaymentId?: string;
+}
+
 export interface Order {
   id: string;
   userId: string | null;
@@ -158,12 +186,9 @@ export interface Order {
   discountAmount: number;
   shippingFee: number;
   total: number;
-  paymentMethod: 'Online UPI / QR' | 'Demo Card / UPI' | 'Cash on Delivery';
-  paymentStatus:
-    | 'UPI Verification Pending'
-    | 'Paid (UPI Verified)'
-    | 'Demo Authorized'
-    | 'COD Pending';
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  paymentDetails?: PaymentDetails;
   upiReference?: string;
   upiPayee?: string;
   status: OrderStatus;

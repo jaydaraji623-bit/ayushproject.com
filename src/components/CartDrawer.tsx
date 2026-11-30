@@ -54,7 +54,7 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/70">
       <div className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0F0F12]">
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-4 w-4 text-[#D4AF37]" />
             <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">Your Bag</h2>
@@ -62,14 +62,14 @@ export function CartDrawer() {
           <button
             type="button"
             onClick={() => setCartOpen(false)}
-            className="rounded-lg p-1.5 text-[#A39E93] transition-colors hover:bg-white/5 hover:text-[#F5F3EE]"
+            className="rounded-lg p-2 text-[#A39E93] transition-colors hover:bg-white/5 hover:text-[#F5F3EE]"
             aria-label="Close Cart"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag className="mb-4 h-10 w-10 text-[#3D3A32]" />
@@ -151,7 +151,7 @@ export function CartDrawer() {
         </div>
 
         {cart.length > 0 && (
-          <div className="border-t border-white/10 bg-[#141416] px-6 py-5">
+          <div className="border-t border-white/10 bg-[#141416] px-4 py-4 sm:px-6 sm:py-5">
             <div className="mb-4 flex gap-2">
               <div className="relative flex-1">
                 <Tag className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#9E9A90]" />

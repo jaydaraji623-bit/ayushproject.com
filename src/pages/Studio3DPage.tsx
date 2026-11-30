@@ -7,13 +7,13 @@ export function Studio3DPage() {
     useStore();
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 py-10">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6 sm:mb-8">
         <div>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
             360° Interactive Three.js Studio
           </p>
-          <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE]">
+          <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">
             3D Product Visualization Studio
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#A39E93]">
@@ -22,11 +22,11 @@ export function Studio3DPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
           <button
             type="button"
             onClick={() => navigate('customize')}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-4 py-2.5 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#141416] px-4 py-2.5 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37] hover:text-[#0A0A0B] sm:w-auto"
           >
             <Sparkles className="h-4 w-4" />
             Customize This Piece
@@ -34,7 +34,7 @@ export function Studio3DPage() {
           <button
             type="button"
             onClick={() => navigate('ar')}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B] sm:w-auto"
           >
             <Expand className="h-4 w-4" />
             Launch AR View
@@ -45,13 +45,13 @@ export function Studio3DPage() {
       {/* Unobstructed 3D Viewport with Collapsible Bottom Dock */}
       <Keychain3DViewer
         config={studioConfig}
-        heightClass="h-[540px]"
+        heightClass="h-[360px] sm:h-[460px] lg:h-[540px]"
         onLaunchAR={() => navigate('ar')}
       />
 
       {/* Catalog Selector Strip Below Viewport */}
       <div className="mt-8">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">
             Load Keychain Into Studio
           </h2>
@@ -81,7 +81,7 @@ export function Studio3DPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {products.map((p) => {
             const active = selectedProduct?.id === p.id;
             return (

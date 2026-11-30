@@ -59,30 +59,30 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
     <div>
       {/* 1. Cinematic 3D Animated Hero */}
       <section className="relative overflow-hidden border-b border-white/10 bg-radial from-[#1F1B14] via-[#0B0B0D] to-[#0A0A0B]">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-14 lg:grid-cols-12 lg:py-20">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-4 py-9 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
             className="lg:col-span-6"
           >
-            <p className="text-xs font-medium tracking-[0.22em] text-[#D4AF37] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.16em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.22em]">
               SHREEJI ACCESSORIES · Your Style. Your Keychain. Your Identity.
             </p>
-            <h1 className="mt-4 max-w-xl font-display text-4xl font-semibold leading-[1.06] tracking-tight text-[#F5F3EE] [text-wrap:balance] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 max-w-xl font-display text-3xl font-semibold leading-[1.08] tracking-tight text-[#F5F3EE] [text-wrap:balance] sm:mt-4 sm:text-5xl lg:text-6xl">
               UNIQUE KEYCHAINS. UNLIMITED PERSONALITY.
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#B5B0A6]">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#B5B0A6] sm:mt-5 sm:text-base">
               Discover beautifully crafted and personalized keychains made just for you. Inspect
               every brushed bevel in 360° 3D, customize typography in real time, and preview your
               piece in Augmented Reality.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 type="button"
                 onClick={() => navigate('shop')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#0A0A0B] transition-colors hover:bg-[#E5C56B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#0A0A0B] transition-colors hover:bg-[#E5C56B] sm:w-auto"
               >
                 SHOP NOW
                 <ArrowRight className="h-4 w-4" />
@@ -93,7 +93,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
                   setStudioConfig(activeHeroConfig);
                   navigate('customize');
                 }}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#141416] px-6 py-3 text-sm font-medium text-[#F5F3EE] transition-colors hover:border-[#D4AF37] hover:text-[#E5C56B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#141416] px-6 py-3 text-sm font-medium text-[#F5F3EE] transition-colors hover:border-[#D4AF37] hover:text-[#E5C56B] sm:w-auto"
               >
                 <Sparkles className="h-4 w-4 text-[#D4AF37]" />
                 CUSTOMIZE YOUR KEYCHAIN
@@ -133,7 +133,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
           >
             <Keychain3DViewer
               config={activeHeroConfig}
-              heightClass="h-[440px] lg:h-[520px]"
+              heightClass="h-[340px] sm:h-[440px] lg:h-[520px]"
               onLaunchAR={() => {
                 setStudioConfig(activeHeroConfig);
                 navigate('ar');
@@ -144,8 +144,8 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
       </section>
 
       {/* 2. Featured Collection Grid */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
           <div>
             <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
               Curated Keychain Atelier
@@ -164,8 +164,8 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
           </button>
         </div>
 
-        {/* Clean category selector bar */}
-        <div className="mb-8 flex flex-wrap gap-2">
+        {/* Clean category selector bar (swipeable on mobile, wrapped on desktop) */}
+        <div className="-mx-4 mb-7 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:mb-8 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
           {KEYCHAIN_CATEGORIES.map((category) => (
             <button
               key={category}
@@ -181,7 +181,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -190,8 +190,8 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
 
       {/* 3. Studio Craftsmanship & AR Experience Spotlight */}
       <section className="border-y border-white/10 bg-[#111114]">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-stretch gap-8 px-6 py-16 lg:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141416] p-8 lg:col-span-6">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-stretch gap-6 px-4 py-10 sm:gap-8 sm:px-6 sm:py-16 lg:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141416] p-5 sm:p-8 lg:col-span-6">
             <div>
               <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
                 3D Visualization & Augmented Reality
@@ -207,11 +207,11 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => navigate('studio')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B] sm:w-auto"
               >
                 <Box className="h-4 w-4" />
                 Open 3D Product Studio
@@ -219,7 +219,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
               <button
                 type="button"
                 onClick={() => navigate('ar')}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-xs font-medium text-[#F5F3EE] hover:border-[#D4AF37]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-xs font-medium text-[#F5F3EE] hover:border-[#D4AF37] sm:w-auto"
               >
                 <Expand className="h-4 w-4 text-[#D4AF37]" />
                 Launch AR Experience
@@ -233,7 +233,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
                 src="/src/assets/images/keychain_couple_dual_1795510741659.jpg"
                 alt="Couple Keychains Craftsmanship"
                 referrerPolicy="no-referrer"
-                className="h-full min-h-[220px] w-full object-cover"
+                className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[220px]"
               />
             </div>
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#141416]">
@@ -241,7 +241,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
                 src="/src/assets/images/keychain_leather_metal_1795510741722.jpg"
                 alt="Leather and Brass Keychain Detail"
                 referrerPolicy="no-referrer"
-                className="h-full min-h-[220px] w-full object-cover"
+                className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[220px]"
               />
             </div>
           </div>
@@ -249,8 +249,8 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
       </section>
 
       {/* 4. Color Palette & Hardware Anatomy Display (Showcase Only) */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-white/10 bg-[#141416] p-6 sm:p-10 lg:grid-cols-12">
+      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-16">
+        <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-white/10 bg-[#141416] p-5 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
               Atelier Finish &amp; Hardware Guide
@@ -263,7 +263,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
               engraved rectangle plates come together. Available across vibrant crimson, cobalt,
               navy, gold-yellow, turquoise, tangerine, and matte obsidian finishes.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => {
@@ -274,7 +274,7 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
                   }));
                   navigate('customize');
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B] sm:w-auto"
               >
                 <Sparkles className="h-4 w-4" />
                 Try Color Plate in 3D Studio

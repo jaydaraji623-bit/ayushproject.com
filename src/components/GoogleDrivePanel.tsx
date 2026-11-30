@@ -263,8 +263,8 @@ export function GoogleDrivePanel({
       ) : (
         <div className="mt-4 space-y-4">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative min-w-[200px] flex-1">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div className="relative w-full sm:min-w-[200px] sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8D8980]" />
               <input
                 type="text"
@@ -301,7 +301,7 @@ export function GoogleDrivePanel({
                 type="button"
                 onClick={handleSaveCustomBlob}
                 disabled={busyId === 'save-custom'}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-3.5 py-2 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B] disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#D4AF37] px-3.5 py-2 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B] disabled:opacity-50 sm:w-auto"
               >
                 <FileBox className="h-3.5 w-3.5" />
                 {busyId === 'save-custom' ? 'Saving...' : allowUploadCustomBlob.label}
@@ -326,7 +326,7 @@ export function GoogleDrivePanel({
                 return (
                   <div
                     key={file.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0A0A0B] px-3.5 py-2.5 text-xs"
+                    className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#0A0A0B] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       {file.thumbnailLink && isImage ? (
@@ -347,7 +347,7 @@ export function GoogleDrivePanel({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center justify-end gap-2 shrink-0">
                       {onSelectFileBlob && (
                         <button
                           type="button"

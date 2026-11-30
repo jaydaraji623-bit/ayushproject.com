@@ -34,12 +34,12 @@ export function ShopPage({
   }, [products, activeCategory, search, sortBy]);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 py-12">
-      <div className="border-b border-white/10 pb-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-12">
+      <div className="border-b border-white/10 pb-6 sm:pb-8">
         <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
           Exclusively Keychains
         </p>
-        <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE] sm:text-5xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-5xl">
           Shop All Keychain Collections
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-[#A39E93]">
@@ -49,8 +49,8 @@ export function ShopPage({
       </div>
 
       {/* Controls Bar */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="relative w-full max-w-sm">
+      <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="relative w-full sm:max-w-sm">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8D8980]" />
           <input
             type="text"
@@ -61,12 +61,12 @@ export function ShopPage({
           />
         </div>
 
-        <div className="flex items-center gap-3">
-          <SlidersHorizontal className="h-4 w-4 text-[#D4AF37]" />
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#D4AF37]" />
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-lg border border-white/10 bg-[#141416] px-3.5 py-2 text-xs font-medium text-[#F5F3EE] focus:border-[#D4AF37] focus:outline-none"
+            className="w-full rounded-lg border border-white/10 bg-[#141416] px-3.5 py-2.5 text-xs font-medium text-[#F5F3EE] focus:border-[#D4AF37] focus:outline-none sm:w-auto sm:py-2"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -76,8 +76,8 @@ export function ShopPage({
         </div>
       </div>
 
-      {/* Category Filter Buttons */}
-      <div className="mt-6 flex flex-wrap gap-2">
+      {/* Category Filter Buttons (swipeable rail on mobile, wrap grid on tablet/desktop) */}
+      <div className="-mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-6 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
         <button
           type="button"
           onClick={() => onSelectCategory('All')}

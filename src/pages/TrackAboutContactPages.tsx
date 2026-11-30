@@ -59,9 +59,9 @@ export function TrackOrderPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
       <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">Live Fulfillment</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE]">Track Your Keychain</h1>
+      <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">Track Your Keychain</h1>
       <p className="mt-2 text-sm text-[#A39E93]">
         Enter your Order ID (sample IDs: <span className="font-mono text-[#E5C56B]">SHJ-1042</span> or{' '}
         <span className="font-mono text-[#E5C56B]">SHJ-1043</span>).
@@ -73,7 +73,7 @@ export function TrackOrderPage() {
           setTrackOrderId(queryId);
           lookup(queryId);
         }}
-        className="mt-6 flex gap-3"
+        className="mt-6 flex flex-col gap-3 sm:flex-row"
       >
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8D8980]" />
@@ -100,7 +100,7 @@ export function TrackOrderPage() {
       )}
 
       {tracked && (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-[#141416] p-6">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-[#141416] p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div>
               <p className="font-mono text-xl font-semibold text-[#E5C56B]">{tracked.id}</p>
@@ -108,7 +108,7 @@ export function TrackOrderPage() {
                 Destination: {tracked.shippingCity} · {tracked.paymentMethod}
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <p className="text-xs text-[#8D8980]">Order Total</p>
               <p className="font-mono text-lg font-semibold tabular-nums text-[#F5F3EE]">
                 ₹{tracked.total.toLocaleString('en-IN')}
@@ -145,25 +145,25 @@ export function TrackOrderPage() {
 
           <div className="mt-6 space-y-3">
             {tracked.items.map((item, idx) => (
-              <div key={`${item.productId}-${idx}`} className="flex items-center justify-between gap-4 text-xs">
-                <div className="flex items-center gap-3">
+              <div key={`${item.productId}-${idx}`} className="flex items-center justify-between gap-3 text-xs">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <img
                     src={item.image}
                     alt={item.name}
                     referrerPolicy="no-referrer"
-                    className="h-12 w-12 rounded-lg object-cover"
+                    className="h-12 w-12 shrink-0 rounded-lg object-cover"
                   />
-                  <div>
-                    <p className="font-medium text-[#F5F3EE]">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-[#F5F3EE]">
                       {item.name} × {item.quantity}
                     </p>
-                    <p className="text-[#8D8980]">{item.colorName}</p>
+                    <p className="truncate text-[#8D8980]">{item.colorName}</p>
                     {item.customizationSummary && (
-                      <p className="text-[#D4AF37]">{item.customizationSummary}</p>
+                      <p className="truncate text-[#D4AF37]">{item.customizationSummary}</p>
                     )}
                   </div>
                 </div>
-                <span className="font-mono tabular-nums text-[#F5F3EE]">
+                <span className="shrink-0 font-mono tabular-nums text-[#F5F3EE]">
                   ₹{(item.unitPrice * item.quantity).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -178,11 +178,11 @@ export function TrackOrderPage() {
 export function AboutPage() {
   const { navigate } = useStore();
   return (
-    <div className="mx-auto max-w-[1100px] px-6 py-14">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 sm:py-14">
       <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
         Our Craft Philosophy
       </p>
-      <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE] sm:text-5xl">
+      <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-5xl">
         Exclusively Keychains. Engineered Like Fine Timepieces.
       </h1>
       <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#B5B0A6]">
@@ -216,18 +216,18 @@ export function AboutPage() {
         </div>
       </div>
 
-      <div className="mt-10 flex gap-4">
+      <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
         <button
           type="button"
           onClick={() => navigate('customize')}
-          className="rounded-lg bg-[#D4AF37] px-6 py-3 text-xs font-semibold text-[#0A0A0B]"
+          className="w-full rounded-lg bg-[#D4AF37] px-6 py-3 text-xs font-semibold text-[#0A0A0B] sm:w-auto"
         >
           Design Your Own Keychain
         </button>
         <button
           type="button"
           onClick={() => navigate('shop')}
-          className="rounded-lg border border-white/15 px-6 py-3 text-xs font-medium text-[#F5F3EE]"
+          className="w-full rounded-lg border border-white/15 px-6 py-3 text-xs font-medium text-[#F5F3EE] sm:w-auto"
         >
           Browse Collection
         </button>
@@ -263,9 +263,9 @@ export function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 py-12">
+    <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
       <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">Concierge</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE]">Contact Shreeji Atelier</h1>
+      <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">Contact Shreeji Atelier</h1>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
@@ -315,7 +315,7 @@ export function ContactPage() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-2xl border border-white/10 bg-[#141416] p-6"
+              className="space-y-4 rounded-2xl border border-white/10 bg-[#141416] p-5 sm:p-6"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
@@ -358,7 +358,7 @@ export function ContactPage() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-xs font-semibold text-[#0A0A0B]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-xs font-semibold text-[#0A0A0B] sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 Send Message

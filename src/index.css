@@ -7,11 +7,21 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     background-color: #0A0A0B;
     color: #F5F3EE;
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input[type='range'] {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, .font-display {

@@ -29,7 +29,7 @@ function AppShell() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0A0A0B] text-[#F5F3EE]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#0A0A0B] text-[#F5F3EE]">
       <Navbar />
       <CartDrawer />
 
@@ -76,7 +76,7 @@ function AppShell() {
       <Footer onSelectCategory={setActiveCategory} />
 
       {toast && (
-        <div className="fixed right-6 bottom-6 z-50 rounded-xl border border-[#D4AF37]/50 bg-[#141416] px-4 py-3 text-xs font-medium text-[#E5C56B] shadow-2xl">
+        <div className="fixed inset-x-4 bottom-4 z-50 rounded-xl border border-[#D4AF37]/50 bg-[#141416] px-4 py-3 text-center text-xs font-medium text-[#E5C56B] shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:text-left">
           {toast}
         </div>
       )}

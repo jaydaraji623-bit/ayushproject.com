@@ -101,8 +101,8 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-6 py-16">
-      <div className="rounded-2xl border border-white/10 bg-[#141416] p-7">
+    <div className="mx-auto max-w-md px-4 py-10 sm:px-6 sm:py-16">
+      <div className="rounded-2xl border border-white/10 bg-[#141416] p-5 sm:p-7">
         <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
           SHREEJI ACCESSORIES
         </p>
@@ -385,15 +385,15 @@ export function AccountPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1160px] px-6 py-12">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">My Account</p>
-          <h1 className="mt-1 font-display text-4xl font-semibold text-[#F5F3EE]">{user.name}</h1>
+          <h1 className="mt-1 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">{user.name}</h1>
           <p className="text-xs text-[#9E9A90]">{user.email}</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           {user.role === 'admin' && (
             <button
               type="button"
@@ -415,7 +415,7 @@ export function AccountPage() {
       </div>
 
       {/* Section tabs */}
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="-mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {[
           { id: 'profile', label: 'Profile', icon: User },
           { id: 'orders', label: `Orders (${orders.length})`, icon: Package },
@@ -429,7 +429,7 @@ export function AccountPage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as typeof tab)}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                 tab === item.id
                   ? 'bg-[#D4AF37] text-[#0A0A0B]'
                   : 'border border-white/10 bg-[#141416] text-[#B5B0A6] hover:text-white'
@@ -484,16 +484,16 @@ export function AccountPage() {
               orders.map((ord) => (
                 <div
                   key={ord.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141416] p-5"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141416] p-4 sm:p-5"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-sm font-semibold text-[#E5C56B]">{ord.id}</p>
                     <p className="mt-1 text-xs text-[#A39E93]">
                       {ord.items.map((i) => `${i.name} × ${i.quantity}`).join(', ')}
                     </p>
                     <p className="mt-1 text-xs text-[#78746B]">Status: {ord.status}</p>
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
                     <span className="font-mono text-sm font-semibold tabular-nums text-[#F5F3EE]">
                       ₹{ord.total.toLocaleString('en-IN')}
                     </span>
@@ -539,7 +539,7 @@ export function AccountPage() {
 
             <form
               onSubmit={addAddress}
-              className="space-y-3 rounded-2xl border border-white/10 bg-[#141416] p-6"
+              className="space-y-3 rounded-2xl border border-white/10 bg-[#141416] p-5 sm:p-6"
             >
               <h3 className="font-display text-2xl font-semibold text-[#F5F3EE]">Add New Address</h3>
               <input
@@ -556,7 +556,7 @@ export function AccountPage() {
                 onChange={(e) => setAddrLine1(e.target.value)}
                 className="w-full rounded-lg border border-white/10 bg-[#0A0A0B] px-3 py-2 text-xs text-[#F5F3EE]"
               />
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <input
                   required
                   placeholder="City"

@@ -218,9 +218,20 @@ export function ARExperienceView({
     };
     tick();
 
+    const resizeObserver = new ResizeObserver(() => {
+      if (!container || disposed) return;
+      const w = Math.max(container.clientWidth, 260);
+      const h = Math.max(container.clientHeight, 260);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(container);
+
     return () => {
       disposed = true;
       cancelAnimationFrame(frameId);
+      resizeObserver.disconnect();
       if (assemblyDispose) assemblyDispose();
       env.dispose();
       renderer.dispose();
@@ -240,13 +251,13 @@ export function ARExperienceView({
   };
 
   return (
-    <div className="mx-auto max-w-[1240px] px-6 py-12">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-8">
+    <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-5 border-b border-white/10 pb-6 sm:mb-8 sm:pb-8">
         <div>
           <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
             Augmented Reality Showcase
           </p>
-          <h1 className="mt-2 font-display text-4xl font-semibold text-[#F5F3EE] sm:text-5xl">
+          <h1 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-5xl">
             Experience Your Keychain in Real Space
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A39E93]">
@@ -255,12 +266,12 @@ export function ARExperienceView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <button
             type="button"
             onClick={triggerNativeAR}
             disabled={buildingGlb || !glbUrl}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#0A0A0B] transition-colors hover:bg-[#E5C56B] disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#0A0A0B] transition-colors hover:bg-[#E5C56B] disabled:opacity-50 sm:w-auto"
           >
             <Smartphone className="h-4 w-4" />
             View in AR (Native / WebXR)
@@ -268,7 +279,7 @@ export function ARExperienceView({
           <button
             type="button"
             onClick={cameraActive ? stopCameraAR : startCameraAR}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#141416] px-4 py-2.5 text-sm font-medium text-[#F5F3EE] transition-colors hover:border-[#D4AF37]/60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#141416] px-4 py-2.5 text-sm font-medium text-[#F5F3EE] transition-colors hover:border-[#D4AF37]/60 sm:w-auto"
           >
             {cameraActive ? <VideoOff className="h-4 w-4 text-[#D4AF37]" /> : <Camera className="h-4 w-4 text-[#D4AF37]" />}
             {cameraActive ? 'Stop Camera AR' : 'Start Live Camera AR'}
@@ -281,7 +292,7 @@ export function ARExperienceView({
         <div className="lg:col-span-8">
           {cameraActive ? (
             <div
-              className="relative h-[520px] w-full overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-black"
+              className="relative h-[380px] w-full touch-none overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-black sm:h-[520px]"
               onPointerDown={(e) => {
                 dragState.current = { dragging: true, lastX: e.clientX, lastY: e.clientY };
               }}
@@ -309,8 +320,8 @@ export function ARExperienceView({
               />
               <div ref={arCanvasMountRef} className="absolute inset-0 cursor-move" />
 
-              <div className="absolute bottom-4 left-1/2 flex w-[min(92%,460px)] -translate-x-1/2 items-center justify-between gap-4 rounded-xl border border-white/15 bg-[#0A0A0B]/85 px-4 py-2.5 text-xs">
-                <span className="text-[#D4AF37]">Live Camera Overlay · Drag to move</span>
+              <div className="absolute bottom-3 left-1/2 flex w-[min(94%,460px)] -translate-x-1/2 flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#0A0A0B]/85 px-3 py-2 text-[11px] sm:bottom-4 sm:gap-4 sm:px-4 sm:py-2.5 sm:text-xs">
+                <span className="text-[#D4AF37]">Drag to move</span>
                 <label className="flex items-center gap-2 text-[#F5F3EE]">
                   <span>Scale</span>
                   <input
@@ -320,7 +331,7 @@ export function ARExperienceView({
                     step={0.05}
                     value={arScale}
                     onChange={(e) => setArScale(Number(e.target.value))}
-                    className="w-24 accent-[#D4AF37]"
+                    className="w-20 accent-[#D4AF37] sm:w-24"
                   />
                 </label>
                 <button
@@ -347,10 +358,10 @@ export function ARExperienceView({
                   </div>
                 </div>
               )}
-              <Keychain3DViewer config={activeConfig} heightClass="h-[500px]" />
+              <Keychain3DViewer config={activeConfig} heightClass="h-[360px] sm:h-[500px]" />
             </div>
           ) : (
-            <div className="relative h-[520px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111114]">
+            <div className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111114] sm:h-[520px]">
               {buildingGlb ? (
                 <div className="flex h-full items-center justify-center">
                   <div className="text-center">
@@ -383,12 +394,19 @@ export function ARExperienceView({
                 </model-viewer>
               )}
 
-              <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A0A0B]/80 px-3 py-1.5 text-xs text-[#C7C2B8]">
-                <Eye className="h-3.5 w-3.5 text-[#D4AF37]" />
-                <span>
-                  {webXrSupported
-                    ? 'WebXR AR Ready on this device'
-                    : 'Model Viewer Ready (Use Mobile for Scene Viewer / Quick Look, or Live Camera AR)'}
+              <div className="pointer-events-none absolute top-3 left-3 right-3 flex max-w-max items-center gap-2 rounded-lg border border-white/10 bg-[#0A0A0B]/80 px-3 py-1.5 text-[11px] text-[#C7C2B8] sm:top-4 sm:left-4 sm:right-4 sm:text-xs">
+                <Eye className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
+                <span className="leading-snug">
+                  {webXrSupported ? (
+                    'WebXR AR Ready on this device'
+                  ) : (
+                    <>
+                      <span className="sm:hidden">Model Viewer AR Ready · Swipe to rotate</span>
+                      <span className="hidden sm:inline">
+                        Model Viewer Ready (Use Mobile / Tablet for Scene Viewer / Quick Look, or Live Camera AR)
+                      </span>
+                    </>
+                  )}
                 </span>
               </div>
             </div>
@@ -417,8 +435,8 @@ export function ARExperienceView({
           </div>
         </div>
 
-        {/* Right Side: Select Model & Export GLB */}
-        <div className="space-y-5 lg:col-span-4">
+        {/* Right Side: Select Model & Export GLB (2-column on tablet, stacked sidebar on lg+) */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
           <div className="rounded-2xl border border-white/10 bg-[#141416] p-5">
             <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">Active AR Keychain</h2>
             <p className="mt-1 text-xs text-[#9E9A90]">
