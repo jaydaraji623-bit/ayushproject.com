@@ -705,6 +705,21 @@ async function startServer() {
     const shippingFee = subtotal - discountAmount >= 999 ? 0 : 79;
     const total = Math.max(0, subtotal - discountAmount + shippingFee);
 
+    const paymentMethod: Order['paymentMethod'] =
+      b.paymentMethod === 'Cash on Delivery' ? 'Cash on Delivery' : 'Online UPI / QR';
+
+    let upiReference: string | undefined;
+    if (paymentMethod === 'Online UPI / QR') {
+      const cleanedRef = typeof b.upiReference === 'string' ? b.upiReference.trim() : '';
+      if (!/^[a-zA-Z0-9_-]{6,36}$/.test(cleanedRef)) {
+        res.status(400).json({
+          error: 'Please enter a valid UPI Transaction ID / UTR number (6–36 characters) after completing payment.',
+        });
+        return;
+      }
+      upiReference = cleanedRef;
+    }
+
     // Decrement product inventory
     for (const oi of orderItems) {
       const prod = store.products.find((p) => p.id === oi.productId);
@@ -713,7 +728,6 @@ async function startServer() {
       }
     }
 
-    const paymentMethod = b.paymentMethod === 'Cash on Delivery' ? 'Cash on Delivery' : 'Demo Card / UPI';
     const orderNumber = 1044 + store.orders.length;
     const now = new Date().toISOString();
     const newOrder: Order = {
@@ -735,9 +749,15 @@ async function startServer() {
       shippingFee,
       total,
       paymentMethod,
-      paymentStatus: paymentMethod === 'Cash on Delivery' ? 'COD Pending' : 'Demo Authorized',
+      paymentStatus:
+        paymentMethod === 'Cash on Delivery' ? 'COD Pending' : 'UPI Verification Pending',
+      upiReference,
+      upiPayee: paymentMethod === 'Online UPI / QR' ? '9714303074@ptaxis' : undefined,
       status: 'Placed',
-      trackingNote: 'Order received by Shreeji Atelier; queued for artisan craftsmanship.',
+      trackingNote:
+        paymentMethod === 'Online UPI / QR'
+          ? 'Order received with UPI reference; queued at Shreeji Atelier.'
+          : 'Order received by Shreeji Atelier; queued for artisan craftsmanship.',
       createdAt: now,
       updatedAt: now,
     };
@@ -796,6 +816,17 @@ async function startServer() {
     const allowedStatuses = ['Placed', 'Crafting', 'Quality Check', 'Shipped', 'Delivered', 'Cancelled'];
     if (typeof req.body?.status === 'string' && allowedStatuses.includes(req.body.status)) {
       found.status = req.body.status as Order['status'];
+    }
+    const allowedPaymentStatuses = [
+      'UPI Verification Pending',
+      'Paid (UPI Verified)',
+      'COD Pending',
+    ];
+    if (
+      typeof req.body?.paymentStatus === 'string' &&
+      allowedPaymentStatuses.includes(req.body.paymentStatus)
+    ) {
+      found.paymentStatus = req.body.paymentStatus as Order['paymentStatus'];
     }
     if (typeof req.body?.trackingNote === 'string') {
       found.trackingNote = req.body.trackingNote.trim();

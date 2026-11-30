@@ -1,7 +1,9 @@
-import { Expand, ImagePlus, ShoppingBag, Trash2 } from 'lucide-react';
+import { Expand, FolderOpen, ImagePlus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { GoogleDrivePanel } from '../components/GoogleDrivePanel.tsx';
 import { Keychain3DViewer } from '../components/Keychain3DViewer.tsx';
 import { useStore } from '../context/StoreContext.tsx';
+import { exportKeychainToGLB } from '../three/keychainBuilder.ts';
 import type {
   EngravingFont,
   KeychainMaterialType,
@@ -58,6 +60,7 @@ const PATTERNS: { id: KeychainPattern; label: string }[] = [
 export function CustomizePage() {
   const { products, studioConfig, setStudioConfig, addToCart, navigate, showToast } = useStore();
   const [uploadErr, setUploadErr] = useState<string | null>(null);
+  const [showDrivePanel, setShowDrivePanel] = useState(false);
 
   // Use Sovereign Bespoke Shield or Aurelia Bar as base SKU for custom order pricing
   const baseProduct =
@@ -129,13 +132,67 @@ export function CustomizePage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Live 3D Preview */}
-        <div className="lg:col-span-7">
+        {/* Live 3D Preview + Optional Google Drive Sync */}
+        <div className="space-y-4 lg:col-span-7">
           <Keychain3DViewer
             config={studioConfig}
             heightClass="h-[540px]"
             onLaunchAR={() => navigate('ar')}
           />
+
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#141416] px-4 py-3">
+            <div className="flex items-center gap-2.5 text-xs text-[#C7C2B8]">
+              <FolderOpen className="h-4 w-4 text-[#D4AF37]" />
+              <span>Import custom photo or save your 3D .GLB keychain to Google Drive</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowDrivePanel((v) => !v)}
+              className="rounded-lg border border-[#D4AF37]/50 px-3 py-1.5 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37] hover:text-[#0A0A0B]"
+            >
+              {showDrivePanel ? 'Hide Google Drive' : 'Open Google Drive'}
+            </button>
+          </div>
+
+          {showDrivePanel && (
+            <GoogleDrivePanel
+              title="Google Drive Studio Assets"
+              subtitle="Pick a Drive image for photo engraving, or export your customized 3D keychain (.GLB) directly to Drive."
+              selectLabel="Apply Photo"
+              onSelectFileBlob={async (blob, file) => {
+                if (!file.mimeType.startsWith('image/')) {
+                  showToast('Select an image file (JPG, PNG, WEBP) to apply onto the keychain.');
+                  return;
+                }
+                if (blob.size > 6 * 1024 * 1024) {
+                  showToast('Drive image is larger than 6 MB.');
+                  return;
+                }
+                const dataUrl = await new Promise<string>((resolve, reject) => {
+                  const reader = new FileReader();
+                  reader.onload = () => resolve(String(reader.result));
+                  reader.onerror = () => reject(new Error('Read failed'));
+                  reader.readAsDataURL(blob);
+                });
+                setStudioConfig((prev) => ({ ...prev, photoDataUrl: dataUrl }));
+                showToast(`Applied "${file.name}" from Google Drive`);
+              }}
+              allowUploadCustomBlob={{
+                label: 'Save 3D .GLB to Drive',
+                fileName: `${(studioConfig.engravingText || 'shreeji').toLowerCase().replace(/[^a-z0-9-_]+/g, '-')}-keychain.glb`,
+                mimeType: 'model/gltf-binary',
+                getBlob: async () => {
+                  const blobUrl = await exportKeychainToGLB(studioConfig);
+                  try {
+                    const res = await fetch(blobUrl);
+                    return await res.blob();
+                  } finally {
+                    URL.revokeObjectURL(blobUrl);
+                  }
+                },
+              }}
+            />
+          )}
         </div>
 
         {/* Clean Customization Panel */}

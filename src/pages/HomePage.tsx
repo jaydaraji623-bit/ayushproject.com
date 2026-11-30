@@ -247,6 +247,52 @@ export function HomePage({ onSelectCategory }: { onSelectCategory: (cat: string)
           </div>
         </div>
       </section>
+
+      {/* 4. Color Palette & Hardware Anatomy Display (Showcase Only) */}
+      <section className="mx-auto max-w-[1280px] px-6 py-16">
+        <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-white/10 bg-[#141416] p-6 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium tracking-[0.2em] text-[#D4AF37] uppercase">
+              Atelier Finish &amp; Hardware Guide
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#F5F3EE] sm:text-4xl">
+              Color Keychain Anatomy Display
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#A39E93]">
+              Explore how our precision split key ring, 4-piece steel chain links, and multi-color
+              engraved rectangle plates come together. Available across vibrant crimson, cobalt,
+              navy, gold-yellow, turquoise, tangerine, and matte obsidian finishes.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setStudioConfig((prev) => ({
+                    ...prev,
+                    shape: 'bar',
+                    engravingText: 'Shreeji Accessories',
+                  }));
+                  navigate('customize');
+                }}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#0A0A0B] hover:bg-[#E5C56B]"
+              >
+                <Sparkles className="h-4 w-4" />
+                Try Color Plate in 3D Studio
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-white p-2 sm:p-3 shadow-2xl">
+              <img
+                src="/assets/aistudio/ChatGPT_Image_Nov_30__2026__09_05_56_PM_11bbcb4f.png"
+                alt="Shreeji Accessories Color Keychain Anatomy Display"
+                className="h-auto w-full rounded-xl object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

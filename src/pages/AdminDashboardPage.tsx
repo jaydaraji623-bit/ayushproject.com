@@ -1,5 +1,6 @@
 import {
   Box,
+  FolderOpen,
   IndianRupee,
   Layers,
   Package,
@@ -11,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { GoogleDrivePanel } from '../components/GoogleDrivePanel.tsx';
 import { useStore } from '../context/StoreContext.tsx';
 import {
   KEYCHAIN_CATEGORIES,
@@ -54,6 +56,7 @@ export function AdminDashboardPage() {
   const [pImageUrl, setPImageUrl] = useState('/src/assets/images/keychain_custom_gold_1795510740809.jpg');
   const [pModelUrl, setPModelUrl] = useState('');
   const [uploadingFile, setUploadingFile] = useState(false);
+  const [showDriveImporter, setShowDriveImporter] = useState(false);
 
   // Coupon form state
   const [cCode, setCCode] = useState('');
@@ -217,15 +220,20 @@ export function AdminDashboardPage() {
     }
   };
 
-  const updateOrderStatus = async (orderId: string, status: OrderStatus, trackingNote: string) => {
+  const updateOrderStatus = async (
+    orderId: string,
+    status: OrderStatus,
+    trackingNote: string,
+    paymentStatus?: Order['paymentStatus']
+  ) => {
     const res = await fetch(`/api/orders/${orderId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ status, trackingNote }),
+      body: JSON.stringify({ status, trackingNote, paymentStatus }),
     });
     if (res.ok) {
       await loadAdminData();
-      showToast(`Order ${orderId} updated to ${status}`);
+      showToast(`Order ${orderId} updated`);
     }
   };
 
@@ -499,6 +507,42 @@ export function AdminDashboardPage() {
               </label>
             </div>
 
+            <div className="border-t border-white/10 pt-3">
+              <button
+                type="button"
+                onClick={() => setShowDriveImporter((v) => !v)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#0A0A0B] py-2 text-xs font-medium text-[#E5C56B] hover:bg-[#D4AF37]/15"
+              >
+                <FolderOpen className="h-3.5 w-3.5" />
+                {showDriveImporter
+                  ? 'Hide Google Drive Importer'
+                  : 'Import Photo or .GLB from Google Drive'}
+              </button>
+            </div>
+
+            {showDriveImporter && (
+              <GoogleDrivePanel
+                title="Import from Google Drive"
+                subtitle="Select an image or .GLB/.GLTF file from your Google Drive to attach it to this SKU."
+                selectLabel="Attach to SKU"
+                onSelectFileBlob={async (blob, file) => {
+                  const isImage = file.mimeType.startsWith('image/');
+                  const isModel =
+                    file.name.toLowerCase().endsWith('.glb') ||
+                    file.name.toLowerCase().endsWith('.gltf') ||
+                    file.mimeType.includes('gltf');
+                  if (!isImage && !isModel) {
+                    showToast('Please select a JPG/PNG/WEBP image or .GLB/.GLTF 3D model.');
+                    return;
+                  }
+                  const wrappedFile = new File([blob], file.name, {
+                    type: file.mimeType || 'application/octet-stream',
+                  });
+                  await handleUpload(wrappedFile, isImage ? 'image' : 'model');
+                }}
+              />
+            )}
+
             <button
               type="submit"
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] py-3 text-xs font-semibold text-[#0A0A0B]"
@@ -576,12 +620,39 @@ export function AdminDashboardPage() {
                   <p className="mt-1 text-xs text-[#C7C2B8]">
                     {ord.items.map((i) => `${i.name} (×${i.quantity})`).join(', ')}
                   </p>
+                  <p className="mt-1 text-[11px] text-[#8D8980]">
+                    {ord.paymentMethod} ·{' '}
+                    <span className="text-[#E5C56B]">{ord.paymentStatus}</span>
+                    {ord.upiReference ? (
+                      <>
+                        {' '}
+                        · UTR: <span className="font-mono text-[#F5F3EE]">{ord.upiReference}</span>
+                      </>
+                    ) : null}
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono text-sm font-semibold tabular-nums text-[#F5F3EE]">
                     ₹{ord.total.toLocaleString('en-IN')}
                   </span>
+                  {ord.paymentMethod === 'Online UPI / QR' && (
+                    <select
+                      value={ord.paymentStatus}
+                      onChange={(e) =>
+                        updateOrderStatus(
+                          ord.id,
+                          ord.status,
+                          ord.trackingNote,
+                          e.target.value as Order['paymentStatus']
+                        )
+                      }
+                      className="rounded-lg border border-emerald-500/40 bg-[#0A0A0B] px-3 py-1.5 text-xs font-medium text-emerald-300"
+                    >
+                      <option value="UPI Verification Pending">UPI Verification Pending</option>
+                      <option value="Paid (UPI Verified)">Paid (UPI Verified)</option>
+                    </select>
+                  )}
                   <select
                     value={ord.status}
                     onChange={(e) =>

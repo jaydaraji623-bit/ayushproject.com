@@ -158,8 +158,14 @@ export interface Order {
   discountAmount: number;
   shippingFee: number;
   total: number;
-  paymentMethod: 'Demo Card / UPI' | 'Cash on Delivery';
-  paymentStatus: 'Demo Authorized' | 'COD Pending';
+  paymentMethod: 'Online UPI / QR' | 'Demo Card / UPI' | 'Cash on Delivery';
+  paymentStatus:
+    | 'UPI Verification Pending'
+    | 'Paid (UPI Verified)'
+    | 'Demo Authorized'
+    | 'COD Pending';
+  upiReference?: string;
+  upiPayee?: string;
   status: OrderStatus;
   trackingNote: string;
   createdAt: string;

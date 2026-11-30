@@ -1,6 +1,15 @@
-import { Heart, LogOut, MapPin, Package, Shield, Trash2, User } from 'lucide-react';
+import { FolderOpen, Heart, LogOut, MapPin, Package, Shield, Trash2, User } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { GoogleDrivePanel } from '../components/GoogleDrivePanel.tsx';
+import { GoogleSignInButton } from '../components/GoogleSignInButton.tsx';
 import { useStore } from '../context/StoreContext.tsx';
+import {
+  getCurrentGoogleUser,
+  getGoogleDriveAccessToken,
+  initGoogleDriveAuth,
+  signInWithGoogleDrive,
+  signOutGoogleDrive,
+} from '../services/googleDrive.ts';
 import type { Order } from '../types.ts';
 
 export function AuthPage() {
@@ -16,12 +25,22 @@ export function AuthPage() {
   const [adminEmail, setAdminEmail] = useState('admin@shreeji.studio');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [googleEmail, setGoogleEmail] = useState<string | null>(
+    () => (getGoogleDriveAccessToken() ? getCurrentGoogleUser()?.email ?? null : null)
+  );
+  const [googleBusy, setGoogleBusy] = useState(false);
 
   useEffect(() => {
     fetch('/api/auth/admin-status')
       .then((r) => r.json())
       .then((d) => setAdminStatus(d))
       .catch(() => {});
+
+    const unsub = initGoogleDriveAuth(
+      (gUser) => setGoogleEmail(gUser.email),
+      () => setGoogleEmail(null)
+    );
+    return () => unsub();
   }, []);
 
   const submitCustomerAuth = async (e: React.FormEvent) => {
@@ -209,6 +228,60 @@ export function AuthPage() {
             </button>
           </form>
         )}
+
+        {/* Client-side Google Drive OAuth Quick Connect */}
+        <div className="mt-6 border-t border-white/10 pt-5">
+          <p className="mb-3 text-center text-[11px] font-medium tracking-[0.16em] text-[#9E9A90] uppercase">
+            Google Drive Cloud Sync
+          </p>
+          {googleEmail ? (
+            <div className="flex flex-col items-center gap-2.5 rounded-xl border border-[#D4AF37]/30 bg-[#0A0A0B] p-3.5 text-center">
+              <p className="text-xs text-[#F5F3EE]">
+                Connected to Google Drive as{' '}
+                <span className="font-medium text-[#E5C56B]">{googleEmail}</span>
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('customize')}
+                  className="rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-semibold text-[#0A0A0B]"
+                >
+                  Open 3D Customizer
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await signOutGoogleDrive();
+                    setGoogleEmail(null);
+                  }}
+                  className="rounded-lg border border-white/15 px-3 py-1.5 text-[11px] text-[#A39E93] hover:text-white"
+                >
+                  Disconnect
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex justify-center">
+              <GoogleSignInButton
+                disabled={googleBusy}
+                label={googleBusy ? 'Connecting...' : 'Sign in with Google'}
+                onClick={async () => {
+                  setGoogleBusy(true);
+                  setError(null);
+                  try {
+                    const res = await signInWithGoogleDrive();
+                    setGoogleEmail(res.user.email);
+                    showToast('Google Drive connected');
+                  } catch (err) {
+                    setError(err instanceof Error ? err.message : 'Google Sign-In failed.');
+                  } finally {
+                    setGoogleBusy(false);
+                  }
+                }}
+              />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -218,7 +291,7 @@ export function AccountPage() {
   const { user, token, setSession, logout, products, addToCart, toggleWishlist, navigate, showToast } =
     useStore();
   const [orders, setOrders] = useState<Order[]>([]);
-  const [tab, setTab] = useState<'profile' | 'orders' | 'addresses' | 'wishlist'>('profile');
+  const [tab, setTab] = useState<'profile' | 'orders' | 'addresses' | 'wishlist' | 'drive'>('profile');
 
   const [profileName, setProfileName] = useState(user?.name || '');
   const [profilePhone, setProfilePhone] = useState(user?.phone || '');
@@ -348,6 +421,7 @@ export function AccountPage() {
           { id: 'orders', label: `Orders (${orders.length})`, icon: Package },
           { id: 'addresses', label: `Saved Addresses (${user.addresses.length})`, icon: MapPin },
           { id: 'wishlist', label: `Wishlist (${wishlistedProducts.length})`, icon: Heart },
+          { id: 'drive', label: 'Google Drive', icon: FolderOpen },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -557,6 +631,13 @@ export function AccountPage() {
               ))
             )}
           </div>
+        )}
+
+        {tab === 'drive' && (
+          <GoogleDrivePanel
+            title="My Google Drive Designs"
+            subtitle="Upload, search, rename, or remove your custom keychain images and exported .GLB 3D files."
+          />
         )}
       </div>
     </div>

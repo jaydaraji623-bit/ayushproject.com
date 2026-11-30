@@ -31,13 +31,22 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0B]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Logo Emblem + Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="font-display text-xl font-semibold tracking-[0.14em] text-[#F5F3EE] transition-colors hover:text-[#D4AF37] whitespace-nowrap shrink-0"
+          className="group flex items-center gap-3 text-left whitespace-nowrap shrink-0"
         >
-          SHREEJI ACCESSORIES
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#D4AF37]/60 bg-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <img
+              src="/assets/aistudio/WhatsApp_Image_2026-11-30_at_8.36.11_PM_de76bcd8.jpeg"
+              alt="Shreeji Accessories Logo"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[234%] w-auto max-w-none -translate-x-[13.91%] -translate-y-1/2 select-none"
+            />
+          </span>
+          <span className="font-display text-lg font-semibold tracking-[0.14em] text-[#F5F3EE] transition-colors group-hover:text-[#D4AF37] sm:text-xl">
+            SHREEJI ACCESSORIES
+          </span>
         </button>
 
         {/* Zone 2: 5 concise single-line text links */}

@@ -440,7 +440,6 @@ export async function buildProceduralKeychain(
     curveSegments: 32,
   });
   bodyGeo.center();
-  bodyGeo.computeTangents();
   geometries.push(bodyGeo);
 
   const bezelGeo = bodyGeo.clone();
